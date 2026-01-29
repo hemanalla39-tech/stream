@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Naku Stream - Login</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  background:#0f0f0f;
+  color:#fff;
+  font-family:Arial, sans-serif;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+}
+.box{
+  background:#141414;
+  padding:25px;
+  width:320px;
+  border-radius:8px;
+}
+h2{
+  color:#e50914;
+  text-align:center;
+}
+input{
+  width:100%;
+  padding:10px;
+  margin:8px 0;
+  border:none;
+  border-radius:4px;
+}
+button{
+  width:100%;
+  padding:10px;
+  background:#e50914;
+  border:none;
+  color:#fff;
+  border-radius:4px;
+  cursor:pointer;
+}
+p{
+  text-align:center;
+  color:#aaa;
+  cursor:pointer;
+}
+.error{ color:tomato; text-align:center; }
+.success{ color:lightgreen; text-align:center; }
+.hidden{ display:none; }
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+  <!-- LOGIN -->
+  <div id="loginBox">
+    <h2>Login</h2>
+    <input id="loginUser" placeholder="Username">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+    <p onclick="showRegister()">New user? Register</p>
+    <div id="loginMsg"></div>
+  </div>
+
+  <!-- REGISTER -->
+  <div id="registerBox" class="hidden">
+    <h2>Register</h2>
+    <input id="regUser" placeholder="Username">
+    <input id="regPass" type="password" placeholder="Password">
+    <button onclick="register()">Register</button>
+    <p onclick="showLogin()">Already have account?</p>
+    <div id="regMsg"></div>
+  </div>
+
+</div>
+
+<script>
+let users = JSON.parse(localStorage.getItem("users")) || [];
+
+function showRegister(){
+  document.getElementById("loginBox").classList.add("hidden");
+  document.getElementById("registerBox").classList.remove("hidden");
+}
+
+function showLogin(){
+  document.getElementById("registerBox").classList.add("hidden");
+  document.getElementById("loginBox").classList.remove("hidden");
+}
+
+function register(){
+  let u = document.getElementById("regUser").value.trim();
+  let p = document.getElementById("regPass").value.trim();
+  let regMsg = document.getElementById("regMsg");
+
+  if(!u || !p){
+    regMsg.innerHTML = "<div class='error'>Fill all fields</div>";
+    return;
+  }
+
+  if(users.find(x => x.user === u)){
+    regMsg.innerHTML = "<div class='error'>User exists</div>";
+    return;
+  }
+
+  users.push({user:u, pass:p});
+  localStorage.setItem("users", JSON.stringify(users));
+  regMsg.innerHTML = "<div class='success'>Registered successfully</div>";
+}
+
+function login(){
+  let u = document.getElementById("loginUser").value.trim();
+  let p = document.getElementById("loginPass").value.trim();
+  let loginMsg = document.getElementById("loginMsg");
+
+  let ok = users.find(x => x.user === u && x.pass === p);
+
+  if(ok){
+    localStorage.setItem("loggedUser", u);
+    window.location.href = "home.html"; // ✅ WORKS NOW
+  } else {
+    loginMsg.innerHTML =
+      "<div class='error'>Invalid login</div>";
+  }
+}
+</script>
+
+</body>
+</html>

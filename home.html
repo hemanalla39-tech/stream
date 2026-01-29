@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Naku Stream - Home</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  background:#0f0f0f;
+  color:#fff;
+  font-family:Arial, sans-serif;
+}
+header{
+  background:#141414;
+  padding:15px 25px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+h1{
+  color:#e50914;
+}
+nav{
+  display:flex;
+  gap:15px;
+  align-items:center;
+}
+button{
+  padding:6px 12px;
+  border:none;
+  background:#e50914;
+  color:#fff;
+  border-radius:4px;
+  cursor:pointer;
+}
+.hero{
+  height:260px;
+  background:linear-gradient(to right,#000,transparent),
+  url("https://wallpapercave.com/wp/wp4056410.jpg") center/cover;
+  display:flex;
+  align-items:center;
+  padding:30px;
+}
+.section{
+  padding:20px 25px;
+}
+.movies{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(160px,1fr));
+  gap:18px;
+}
+.movie{
+  background:#1c1c1c;
+  border-radius:6px;
+  overflow:hidden;
+  transition:0.3s;
+}
+.movie:hover{
+  transform:scale(1.05);
+}
+.movie img{
+  width:100%;
+  height:240px;
+  object-fit:cover;
+}
+.movie p{
+  text-align:center;
+  padding:8px;
+}
+footer{
+  text-align:center;
+  padding:15px;
+  background:#141414;
+  color:#aaa;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Streamming</h1>
+  <nav>
+    <span id="userName"></span>
+    <button onclick="logout()">Logout</button>
+  </nav>
+</header>
+
+<div class="hero">
+  <h2>Welcome to Streamming 🎬</h2>
+</div>
+
+<div class="section">
+  <h3>Trending Movies</h3>
+
+  <div class="movies">
+
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/9gk7adHYeDvHkCSEqAvQNLV5Uge.jpg">
+      <p>Inception</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/6ELCZlTA5lGUops70hKdB83WJxH.jpg">
+      <p>Interstellar</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/udDclJoHjfjb8Ekgsd4FDteOkCU.jpg">
+      <p>Joker</p>
+    </div>
+
+    <div class="movie">
+      <img src="https://image.tmdb.org/t/p/w500/qJ2tW6WMUDux911r6m7haRef0WH.jpg">
+      <p>The Dark Knight</p>
+    </div>
+
+  </div>
+</div>
+
+<footer>© 2026 Streaming </footer>
+
+<script>
+// 🔒 Protect home page
+let user = localStorage.getItem("loggedUser");
+
+if(!user){
+  window.location.href = "login.html";
+}else{
+  document.getElementById("userName").innerText = user;
+}
+
+// logout
+function logout(){
+  localStorage.removeItem("loggedUser");
+  window.location.href = "login.html";
+}
+</script>
+
+</body>
+</html>
